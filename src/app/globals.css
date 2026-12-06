@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1E40AF;
+  --color-primary-hover: #1E3A8A;
+  --color-accent: #F59E0B;
+  --color-success: #15803D;
+  --color-warning: #EA580C;
+  --color-error: #DC2626;
+  --color-surface: #FEFEFC;
+  --color-elevated: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-wa-bubble: #DCF8C6;
+  --color-wa-header: #075E54;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Micro-interactions per SKILL-LacakDesa-UIUX-Design.md */
+@keyframes pulse-subtle {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(30, 64, 175, 0);
+  }
+}
+
+.animate-step-pulse {
+  animation: pulse-subtle 1.5s infinite ease-in-out;
+}
+
+@keyframes toast-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-up {
+  animation: toast-slide-up 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Elevation levels */
+.elevation-1 {
+  border: 1px solid #E5E7EB;
+}
+
+.elevation-2 {
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+
+.elevation-3 {
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.10);
+}
