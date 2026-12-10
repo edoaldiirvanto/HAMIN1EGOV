@@ -329,7 +329,7 @@ export const SEED_NOTIFICATIONS: NotificationWA[] = [
     idPengajuan: 'LD-20250115-0042',
     nomorTujuan: '0812••••1234',
     pesan:
-      'Pengajuan Anda dengan nomor LD-20250115-0042 berhasil diterima sistem LacakDesa. Simpan nomor ini untuk melacak progres surat Anda.',
+      'Pengajuan Anda dengan nomor LD-20250115-0042 berhasil diterima sistem E-SURAT DESA. Simpan nomor ini untuk melacak progres surat Anda.',
     terkirimPada: '2025-01-15T08:30:00+07:00',
     dibaca: true,
   },
@@ -388,7 +388,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Apakah notifikasi WhatsApp dikirim otomatis?',
-    a: 'Pada prototipe LacakDesa v2.0 ini, notifikasi WhatsApp ditampilkan dalam mode simulasi/preview untuk mendemonstrasikan alur komunikasi proaktif kepada warga.',
+    a: 'Pada prototipe E-SURAT DESA ini, notifikasi WhatsApp ditampilkan dalam mode simulasi/preview untuk mendemonstrasikan alur komunikasi proaktif kepada warga.',
   },
 ];
 

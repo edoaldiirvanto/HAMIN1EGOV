@@ -41,16 +41,16 @@ export function MobileShell({
                 <span aria-hidden="true" className="text-lg font-semibold">←</span>
               </Link>
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E40AF] text-white font-bold text-sm">
-                LD
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E40AF] text-white font-bold text-xs">
+                ES
               </div>
             )}
             <div>
               <h1 className="text-base font-bold text-[#111827] leading-tight">
-                {title ?? 'LacakDesa'}
+                {title ?? 'E-SURAT DESA'}
               </h1>
               {!title && (
-                <p className="text-xs text-[#6B7280]">Layanan Administrasi Desa Lampung</p>
+                <p className="text-xs text-[#6B7280]">Pelayanan Administrasi Desa Digital</p>
               )}
             </div>
           </div>

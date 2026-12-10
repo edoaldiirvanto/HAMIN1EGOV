@@ -602,7 +602,7 @@ function LacakContent() {
             <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
               <div>
                 <h3 id="wa-title" className="text-base font-bold">
-                  LacakDesa Bot
+                  E-SURAT DESA Bot
                 </h3>
                 <p className="text-xs text-white/80">
                   Simulasi Preview Notifikasi WhatsApp

@@ -343,7 +343,7 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
         id: `N-${Date.now()}`,
         idPengajuan: nomorPengajuan,
         nomorTujuan: targetApp?.noWhatsAppMasked ?? '0812••••1234',
-        pesan: `Update LacakDesa (${nomorPengajuan}): Status pengajuan Anda kini "${statusLabelMap[nextStatus]}". ${catatan}`,
+        pesan: `Update E-SURAT DESA (${nomorPengajuan}): Status pengajuan Anda kini "${statusLabelMap[nextStatus]}". ${catatan}`,
         terkirimPada: now,
         dibaca: false,
       };

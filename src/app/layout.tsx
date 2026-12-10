@@ -26,9 +26,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LacakDesa v2.0 — Layanan Administrasi Desa",
+  title: "E-SURAT DESA — Pelayanan Administrasi Desa Digital",
   description:
-    "Sistem Pengajuan dan Pelacakan Layanan Administrasi Desa Provinsi Lampung. Ajukan surat dari rumah dan lacak status secara transparan.",
+    "E-SURAT DESA: Pelayanan Administrasi Desa Digital. Ajukan surat keterangan dari rumah dan lacak status secara transparan.",
 };
 
 export const viewport: Viewport = {

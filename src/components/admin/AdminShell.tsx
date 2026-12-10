@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   ClipboardList,
+  BarChart3,
   LogOut,
   Smartphone,
   ShieldCheck,
@@ -39,6 +40,7 @@ export function AdminShell({
 
   const navItems = [
     { href: '/admin', label: 'Daftar Pengajuan', Icon: LayoutDashboard },
+    { href: '/admin/analytics', label: 'Analitik & SLA', Icon: BarChart3 },
     { href: '/admin/log', label: 'Log Aktivitas', Icon: ClipboardList },
   ];
 
@@ -48,11 +50,11 @@ export function AdminShell({
       <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-[#E5E7EB] bg-white flex flex-col justify-between">
         <div className="p-4 space-y-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E40AF] text-white font-bold text-sm">
-              LD
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E40AF] text-white font-bold text-xs">
+              ES
             </div>
             <div>
-              <p className="text-sm font-bold text-[#111827]">LacakDesa Admin</p>
+              <p className="text-sm font-bold text-[#111827]">E-SURAT DESA Admin</p>
               <p className="text-xs text-[#6B7280]">{adminUser.desa}</p>
             </div>
           </div>

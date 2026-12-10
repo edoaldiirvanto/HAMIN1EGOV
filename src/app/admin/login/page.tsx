@@ -55,10 +55,10 @@ export default function AdminLoginPage() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-[#111827]">
-                Portal Petugas LacakDesa
+                Portal Petugas E-SURAT DESA
               </h1>
               <p className="text-xs text-[#6B7280]">
-                Autentikasi Simulasi · Desa Karang Pucung
+                Pelayanan Administrasi Desa Digital · Desa Karang Pucung
               </p>
             </div>
           </div>
