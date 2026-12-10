@@ -8,7 +8,7 @@ import { VILLAGES } from '@/data/seed';
 import { useLacakDesa } from '@/lib/store';
 
 export default function DaftarWargaPage() {
-  const { showToast } = useLacakDesa();
+  const { loginCitizen, showToast } = useLacakDesa();
   const [step, setStep] = useState<'form' | 'otp' | 'done'>('form');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -76,6 +76,12 @@ export default function DaftarWargaPage() {
         setError(json.error ?? 'Kode OTP salah.');
         return;
       }
+      loginCitizen({
+        id: `cit-${Date.now()}`,
+        fullName: fullName.trim(),
+        phone: normalizedPhone,
+        role: 'CITIZEN',
+      });
       setStep('done');
       showToast('Akun dan nomor WhatsApp berhasil diverifikasi', 'success');
     } catch {

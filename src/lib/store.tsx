@@ -27,8 +27,16 @@ const STORAGE_KEYS = {
   NOTIFS: 'lacakdesa_notifications_v2',
   LOGS: 'lacakdesa_logs_v2',
   ADMIN: 'lacakdesa_admin_v2',
+  CITIZEN_USER: 'esurat_citizen_user_v1',
   LARGE_TEXT: 'lacakdesa_large_text_v2',
 };
+
+export interface CitizenSessionUser {
+  id: string;
+  fullName: string;
+  phone: string;
+  role: 'CITIZEN';
+}
 
 export interface ToastItem {
   id: string;
@@ -57,10 +65,13 @@ interface LacakDesaContextValue {
   notifications: NotificationWA[];
   logs: ActivityLog[];
   profile: CitizenProfile;
+  currentUser: CitizenSessionUser | null;
   adminUser: AdminUser | null;
   largeText: boolean;
   toasts: ToastItem[];
   isHydrated: boolean;
+  loginCitizen: (user: CitizenSessionUser) => void;
+  logoutCitizen: () => void;
   toggleLargeText: () => void;
   showToast: (message: string, type?: ToastItem['type']) => void;
   dismissToast: (id: string) => void;
@@ -105,6 +116,15 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
       return saved ? JSON.parse(saved) : SEED_LOGS;
     } catch {
       return SEED_LOGS;
+    }
+  });
+  const [currentUser, setCurrentUser] = useState<CitizenSessionUser | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.CITIZEN_USER);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
     }
   });
   const [adminUser, setAdminUser] = useState<AdminUser | null>(() => {
@@ -409,6 +429,20 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
     [applications]
   );
 
+  const loginCitizen = useCallback((user: CitizenSessionUser) => {
+    setCurrentUser(user);
+    try {
+      localStorage.setItem(STORAGE_KEYS.CITIZEN_USER, JSON.stringify(user));
+    } catch {}
+  }, []);
+
+  const logoutCitizen = useCallback(() => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.CITIZEN_USER);
+    } catch {}
+  }, []);
+
   const loginAdmin = useCallback((username: string, password: string) => {
     if (
       username.trim() === DEMO_ADMIN_CREDENTIALS.username &&
@@ -452,10 +486,13 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
         notifications,
         logs,
         profile: DEFAULT_CITIZEN_PROFILE,
+        currentUser,
         adminUser,
         largeText,
         toasts,
         isHydrated,
+        loginCitizen,
+        logoutCitizen,
         toggleLargeText,
         showToast,
         dismissToast,
