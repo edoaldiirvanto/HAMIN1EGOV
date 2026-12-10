@@ -84,6 +84,12 @@ export default function BerandaPage() {
               <Search className="h-5 w-5 text-[#1E40AF]" strokeWidth={1.75} />
               <span>Lacak Pengajuan</span>
             </Link>
+            <Link
+              href="/daftar"
+              className="flex min-h-[44px] w-full items-center justify-center text-sm font-semibold text-[#1E40AF] hover:underline"
+            >
+              Belum punya akun? Daftar Akun Baru
+            </Link>
           </div>
         </section>
 

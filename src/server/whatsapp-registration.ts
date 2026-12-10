@@ -13,6 +13,7 @@ export interface RegisteredCitizenAccount {
   id: string;
   fullName: string;
   phoneNormalized: string;
+  role: 'CITIZEN';
   whatsappVerified: boolean;
   whatsappOptIn: boolean;
   villageId: string;
@@ -127,6 +128,7 @@ export function registerCitizenAccount(input: {
     id: `cit-reg-${Date.now()}`,
     fullName: input.fullName.trim(),
     phoneNormalized,
+    role: 'CITIZEN',
     whatsappVerified: false,
     whatsappOptIn: input.whatsappOptIn,
     villageId: input.villageId,
