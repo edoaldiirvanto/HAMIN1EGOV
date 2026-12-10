@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, FilePlus2, Search, HelpCircle, User, ShieldCheck } from 'lucide-react';
+import { Home, FilePlus2, Search, HelpCircle, User, Bell } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Beranda', Icon: Home },
@@ -54,14 +54,24 @@ export function MobileShell({
               )}
             </div>
           </div>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#6B7280] hover:border-[#1E40AF]/40 hover:text-[#1E40AF] transition-colors min-h-[36px]"
-            title="Portal Petugas Desa"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Petugas</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/lacak"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1E40AF]/40 hover:text-[#1E40AF] transition-colors"
+              aria-label="Notifikasi dan Lacak"
+            >
+              <Bell className="h-3.5 w-3.5 text-[#1E40AF]" />
+              <span className="hidden sm:inline">Notifikasi</span>
+            </Link>
+            <Link
+              href="/profil"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1E40AF]/40 hover:text-[#1E40AF] transition-colors"
+              aria-label="Profil Saya"
+            >
+              <User className="h-3.5 w-3.5 text-[#1E40AF]" />
+              <span>Profil</span>
+            </Link>
+          </div>
         </header>
 
         {/* Main Content */}
