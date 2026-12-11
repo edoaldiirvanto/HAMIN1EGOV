@@ -115,12 +115,36 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs text-[#6B7280]">
-            <p className="font-semibold text-[#111827]">Kredensial Demo (Simulasi):</p>
-            <p className="mt-0.5">
-              Username: <code className="font-mono-code font-semibold">andi.petugas</code> · Password:{' '}
-              <code className="font-mono-code font-semibold">lacakdesa2025</code>
-            </p>
+          <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs text-[#6B7280] space-y-2.5">
+            <div>
+              <p className="font-semibold text-[#111827]">Kredensial Demo Desa Asal:</p>
+              <p className="mt-0.5">
+                Username: <code className="font-mono-code font-semibold">andi.petugas</code> · Password:{' '}
+                <code className="font-mono-code font-semibold">lacakdesa2025</code>
+              </p>
+            </div>
+            <div className="border-t border-[#E5E7EB] pt-2.5">
+              <p className="font-semibold text-[#111827] mb-1.5">
+                Akses Cepat Role Lain (Mode Demo):
+              </p>
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await fetch('/api/v1/auth/demo-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ accountType: 'DISTRICT_ADMIN' }),
+                  });
+                  if (res.ok) {
+                    showToast('Masuk sebagai Kecamatan — Pemrosesan SKPWNI', 'success');
+                    router.push('/kecamatan');
+                  }
+                }}
+                className="w-full min-h-[40px] rounded-xl bg-[#1E40AF]/10 px-3 py-2 text-xs font-semibold text-[#1E40AF] hover:bg-[#1E40AF]/20"
+              >
+                Kecamatan — Pemrosesan SKPWNI (All-in-One)
+              </button>
+            </div>
           </div>
         </div>
       </div>
