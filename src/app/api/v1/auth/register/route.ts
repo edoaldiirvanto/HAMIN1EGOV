@@ -37,15 +37,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: otpRes.error }, { status: 429 });
     }
 
-    return NextResponse.json(
+    const res = NextResponse.json(
       {
         message: 'Pendaftaran berhasil. Silakan verifikasi nomor WhatsApp Anda.',
         phoneNormalized: reg.account.phoneNormalized,
         providerStatus: otpRes.providerStatus,
         devOtp: otpRes.devOtp,
+        challengeToken: otpRes.challengeToken,
       },
       { status: 201 }
     );
+    if (otpRes.challengeToken) {
+      res.cookies.set('esurat_otp_challenge', otpRes.challengeToken, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: 300,
+      });
+    }
+    return res;
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
   }

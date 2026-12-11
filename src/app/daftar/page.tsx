@@ -23,6 +23,7 @@ export default function DaftarWargaPage() {
   const [loading, setLoading] = useState(false);
 
   const [normalizedPhone, setNormalizedPhone] = useState('');
+  const [challengeToken, setChallengeToken] = useState('');
   const [otpInput, setOtpInput] = useState('');
   const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
 
@@ -55,6 +56,7 @@ export default function DaftarWargaPage() {
         return;
       }
       setNormalizedPhone(json.phoneNormalized);
+      setChallengeToken(json.challengeToken ?? '');
       setDevOtpHint(json.devOtp ?? null);
       setStep('otp');
     } catch {
@@ -72,7 +74,7 @@ export default function DaftarWargaPage() {
       const res = await fetch('/api/v1/auth/verify-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: normalizedPhone, otp: otpInput }),
+        body: JSON.stringify({ phone: normalizedPhone, otp: otpInput, challengeToken }),
       });
       const json = await res.json();
       if (!res.ok) {

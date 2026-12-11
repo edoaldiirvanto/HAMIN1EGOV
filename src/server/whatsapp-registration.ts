@@ -44,10 +44,67 @@ function hashOtp(otp: string): string {
   return crypto.createHash('sha256').update(otp).digest('hex');
 }
 
+const OTP_SIGN_SECRET =
+  process.env.SESSION_SECRET ?? 'dev-only-esurat-otp-challenge-secret';
+
+export function createSignedOtpChallenge(
+  phoneNormalized: string,
+  otpCode: string,
+  nowMs: number = Date.now()
+): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      phoneNormalized,
+      otpHash: hashOtp(otpCode),
+      expiresAt: nowMs + 5 * 60 * 1000,
+      nonce: crypto.randomBytes(8).toString('hex'),
+    })
+  ).toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', OTP_SIGN_SECRET)
+    .update(payload)
+    .digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+export function verifySignedOtpChallenge(
+  challengeToken: string,
+  phoneNormalized: string,
+  otpInput: string,
+  nowMs: number = Date.now()
+): { valid: boolean; error?: string } {
+  const [payload, sig] = challengeToken.split('.');
+  if (!payload || !sig) {
+    return { valid: false, error: 'Challenge OTP tidak valid.' };
+  }
+  const expectedSig = crypto
+    .createHmac('sha256', OTP_SIGN_SECRET)
+    .update(payload)
+    .digest('base64url');
+  if (sig !== expectedSig) {
+    return { valid: false, error: 'Signature challenge OTP tidak valid.' };
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (parsed.phoneNormalized !== phoneNormalized) {
+      return { valid: false, error: 'Nomor WhatsApp tidak cocok dengan challenge OTP.' };
+    }
+    if (nowMs > parsed.expiresAt) {
+      return { valid: false, error: 'Kode OTP sudah kedaluwarsa.' };
+    }
+    if (hashOtp(otpInput.trim()) !== parsed.otpHash) {
+      return { valid: false, error: 'Kode OTP tidak sesuai.' };
+    }
+    return { valid: true };
+  } catch {
+    return { valid: false, error: 'Format challenge OTP tidak valid.' };
+  }
+}
+
 export function issueWhatsAppOtp(
   phoneNormalized: string,
   nowMs: number = Date.now()
-): { ok: boolean; error?: string; devOtp?: string; providerStatus: 'WHATSAPP_CLOUD_API' | 'NOT_CONFIGURED_DEV_MODE' } {
+): { ok: boolean; error?: string; devOtp?: string; challengeToken?: string; providerStatus: 'WHATSAPP_CLOUD_API' | 'NOT_CONFIGURED_DEV_MODE' } {
   if (!checkLoginRateLimit(`otp:${phoneNormalized}`, 3, 60_000)) {
     return {
       ok: false,
@@ -68,10 +125,12 @@ export function issueWhatsAppOtp(
   });
 
   const isConfigured = isWhatsAppCloudConfigured();
+  const challengeToken = createSignedOtpChallenge(phoneNormalized, otpCode, nowMs);
 
   return {
     ok: true,
     devOtp: isOtpTestMode() ? otpCode : undefined,
+    challengeToken,
     providerStatus: isConfigured ? 'WHATSAPP_CLOUD_API' : 'NOT_CONFIGURED_DEV_MODE',
   };
 }
