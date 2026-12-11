@@ -27,15 +27,15 @@ export function MobileShell({
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#F3F4F6]/70 flex justify-center">
-      <div className="relative flex min-h-screen w-full max-w-[480px] flex-col bg-[#FEFEFC] shadow-sm md:border-x md:border-[#E5E7EB]">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E5E7EB] bg-[#FFFFFF]/95 px-4 py-3 backdrop-blur-sm">
+    <div className="min-h-screen bg-[#FEFEFC] flex flex-col">
+      {/* Top Bar — Full width on desktop, compact on mobile */}
+      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
             {backHref ? (
               <Link
                 href={backHref}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] active:scale-[0.98] transition-transform"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] active:scale-[0.98] transition-transform"
                 aria-label="Kembali"
               >
                 <span aria-hidden="true" className="text-lg font-semibold">←</span>
@@ -54,6 +54,30 @@ export function MobileShell({
               )}
             </div>
           </div>
+
+          {/* Desktop Top Navigation */}
+          {!hideNav && (
+            <nav aria-label="Navigasi Desktop" className="hidden md:flex items-center gap-1">
+              {NAV_ITEMS.map(({ href, label }) => {
+                const isActive =
+                  href === '/' ? pathname === '/' : pathname.startsWith(href);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-[#1E40AF]/10 text-[#1E40AF]'
+                        : 'text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]'
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+
           <div className="flex items-center gap-2">
             <Link
               href="/lacak"
@@ -72,45 +96,45 @@ export function MobileShell({
               <span>Profil</span>
             </Link>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Main Content */}
-        <main className={`flex-1 px-4 py-5 ${hideNav ? 'pb-8' : 'pb-24'}`}>
-          {children}
-        </main>
+      {/* Main Content — Responsive container */}
+      <main className={`mx-auto w-full max-w-5xl flex-1 px-4 py-6 ${hideNav ? 'pb-10' : 'pb-24 md:pb-10'}`}>
+        {children}
+      </main>
 
-        {/* Sticky Bottom Navigation */}
-        {!hideNav && (
-          <nav
-            aria-label="Navigasi Utama Warga"
-            className="fixed bottom-0 z-30 w-full max-w-[480px] border-t border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-sm"
-          >
-            <div className="grid grid-cols-5">
-              {NAV_ITEMS.map(({ href, label, Icon }) => {
-                const isActive =
-                  href === '/' ? pathname === '/' : pathname.startsWith(href);
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium transition-colors ${
-                      isActive
-                        ? 'text-[#1E40AF] font-semibold'
-                        : 'text-[#6B7280] hover:text-[#111827]'
-                    }`}
-                  >
-                    <Icon
-                      className="h-5 w-5"
-                      strokeWidth={isActive ? 2 : 1.5}
-                    />
-                    <span>{label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </nav>
-        )}
-      </div>
+      {/* Mobile Sticky Bottom Navigation */}
+      {!hideNav && (
+        <nav
+          aria-label="Navigasi Utama Warga"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-sm md:hidden"
+        >
+          <div className="grid grid-cols-5">
+            {NAV_ITEMS.map(({ href, label, Icon }) => {
+              const isActive =
+                href === '/' ? pathname === '/' : pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#1E40AF] font-semibold'
+                      : 'text-[#6B7280] hover:text-[#111827]'
+                  }`}
+                >
+                  <Icon
+                    className="h-5 w-5"
+                    strokeWidth={isActive ? 2 : 1.5}
+                  />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </div>
   );
 }
