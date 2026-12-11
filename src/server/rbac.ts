@@ -5,6 +5,7 @@ export type RoleCode =
   | 'VILLAGE_HEAD'
   | 'VILLAGE_SECRETARY'
   | 'VILLAGE_OPERATOR'
+  | 'DESTINATION_VILLAGE_OPERATOR'
   | 'CITIZEN';
 
 export type PermissionCode =
@@ -84,6 +85,14 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     'document.view',
     'document.download',
   ],
+  DESTINATION_VILLAGE_OPERATOR: [
+    'application.view',
+    'application.verify',
+    'application.request_revision',
+    'application.update_status',
+    'document.view',
+    'document.download',
+  ],
   CITIZEN: ['application.view', 'application.create', 'document.view'],
 };
 
@@ -103,6 +112,7 @@ export interface ScopedApplication {
   regionId: string;
   districtId: string;
   originVillageId: string;
+  destinationVillageId?: string;
   citizenId: string;
 }
 
@@ -125,6 +135,8 @@ export function canAccessApplication(
     case 'VILLAGE_SECRETARY':
     case 'VILLAGE_OPERATOR':
       return Boolean(user.villageId && user.villageId === app.originVillageId);
+    case 'DESTINATION_VILLAGE_OPERATOR':
+      return Boolean(user.villageId && user.villageId === app.destinationVillageId);
     case 'CITIZEN':
       return Boolean(user.citizenId && user.citizenId === app.citizenId);
     default:

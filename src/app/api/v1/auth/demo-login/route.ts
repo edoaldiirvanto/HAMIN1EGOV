@@ -21,9 +21,13 @@ export async function POST(req: NextRequest) {
     const targetUsername =
       accountType === 'ADMIN_DESA'
         ? 'operator.desa.a'
-        : accountType === 'CITIZEN'
-          ? 'warga.pilot.1'
-          : null;
+        : accountType === 'DISTRICT_ADMIN'
+          ? 'camat.satu'
+          : accountType === 'DESTINATION_VILLAGE_OPERATOR'
+            ? 'operator.tujuan.b'
+            : accountType === 'CITIZEN'
+              ? 'warga.pilot.1'
+              : null;
 
     if (!targetUsername) {
       return NextResponse.json(

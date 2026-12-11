@@ -86,6 +86,16 @@ export const SERVER_USERS: ServerUserRecord[] = [
     passwordHash: DEMO_PASSWORD_HASH,
   },
   {
+    id: 'usr-tujuan-b',
+    username: 'operator.tujuan.b',
+    fullName: 'Petugas Desa Tujuan B',
+    role: 'DESTINATION_VILLAGE_OPERATOR',
+    regionId: 'reg-pilot-01',
+    districtId: 'dist-pilot-01',
+    villageId: 'vil-pilot-b',
+    passwordHash: DEMO_PASSWORD_HASH,
+  },
+  {
     id: 'usr-kades-a',
     username: 'kades.desa.a',
     fullName: 'Kepala Desa Pilot A',
