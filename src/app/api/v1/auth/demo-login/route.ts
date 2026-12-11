@@ -4,13 +4,12 @@ import { signSessionToken } from '@/server/security';
 import { SESSION_COOKIE_NAME } from '@/server/auth-middleware';
 
 export async function POST(req: NextRequest) {
-  // Demo mode is enabled in non-production, or when DEMO_MODE=true is explicitly set
-  const demoEnabled =
-    process.env.NODE_ENV !== 'production' || process.env.DEMO_MODE === 'true';
+  // Demo mode is enabled for presentation/pilot unless explicitly disabled via DEMO_MODE=false
+  const demoEnabled = process.env.DEMO_MODE !== 'false';
 
   if (!demoEnabled) {
     return NextResponse.json(
-      { error: 'Mode demo dinonaktifkan pada environment production.' },
+      { error: 'Mode demo dinonaktifkan.' },
       { status: 403 }
     );
   }
