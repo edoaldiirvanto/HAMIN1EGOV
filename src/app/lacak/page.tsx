@@ -644,8 +644,8 @@ function LacakContent() {
                 Mode Simulasi (bukan WA API asli)
               </span>
               <a
-                href={`https://wa.me/6281234561234?text=${encodeURIComponent(
-                  `Halo Admin Desa, saya ingin menanyakan pengajuan ${selectedApp?.nomorPengajuan ?? ''}`
+                href={`https://wa.me/6285709646253?text=${encodeURIComponent(
+                  `Halo Admin E-SURAT DESA, saya ingin menanyakan perkembangan permohonan surat saya.\n\nNomor Pelacakan: ${selectedApp?.nomorPengajuan ?? '-'}\nJenis Permohonan: ${selectedApp?.jenisSurat ?? '-'}\nNama Pemohon: ${selectedApp?.namaPemohon ?? '-'}\nStatus: ${selectedApp?.statusTerkini ?? '-'}\n\nMohon informasi lebih lanjut mengenai perkembangan permohonan tersebut. Terima kasih.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -15,7 +15,7 @@ export interface DemoCitizenProfile {
 export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   {
     id: 'CIT-DEMO-01',
-    fullName: 'Siti Aminah (Demo)',
+    fullName: 'Siti Aminah',
     nikSynthetic: '9901010101010001',
     nikMasked: '9901••••••••0001',
     whatsappSynthetic: '+6289900000001',
@@ -28,7 +28,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-02',
-    fullName: 'Budi Santoso (Demo)',
+    fullName: 'Budi Santoso',
     nikSynthetic: '9901010101010002',
     nikMasked: '9901••••••••0002',
     whatsappSynthetic: '+6289900000002',
@@ -41,7 +41,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-03',
-    fullName: 'Dewi Kartika (Demo)',
+    fullName: 'Dewi Kartika',
     nikSynthetic: '9901010101010003',
     nikMasked: '9901••••••••0003',
     whatsappSynthetic: '+6289900000003',
@@ -54,7 +54,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-04',
-    fullName: 'Ahmad Fauzi (Demo)',
+    fullName: 'Ahmad Fauzi',
     nikSynthetic: '9901010101010004',
     nikMasked: '9901••••••••0004',
     whatsappSynthetic: '+6289900000004',
@@ -67,7 +67,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-05',
-    fullName: 'Rina Marlina (Demo)',
+    fullName: 'Rina Marlina',
     nikSynthetic: '9901010101010005',
     nikMasked: '9901••••••••0005',
     whatsappSynthetic: '+6289900000005',
@@ -80,7 +80,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-06',
-    fullName: 'Hendra Wijaya (Demo)',
+    fullName: 'Hendra Wijaya',
     nikSynthetic: '9901010101010006',
     nikMasked: '9901••••••••0006',
     whatsappSynthetic: '+6289900000006',
@@ -93,7 +93,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-07',
-    fullName: 'Nurhayati (Demo)',
+    fullName: 'Nurhayati',
     nikSynthetic: '9901010101010007',
     nikMasked: '9901••••••••0007',
     whatsappSynthetic: '+6289900000007',
@@ -106,7 +106,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-08',
-    fullName: 'Slamet Riyadi (Demo)',
+    fullName: 'Slamet Riyadi',
     nikSynthetic: '9901010101010008',
     nikMasked: '9901••••••••0008',
     whatsappSynthetic: '+6289900000008',
@@ -119,7 +119,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-09',
-    fullName: 'Yuliana Sari (Demo)',
+    fullName: 'Yuliana Sari',
     nikSynthetic: '9901010101010009',
     nikMasked: '9901••••••••0009',
     whatsappSynthetic: '+6289900000009',
@@ -132,7 +132,7 @@ export const DEMO_CITIZENS_10: DemoCitizenProfile[] = [
   },
   {
     id: 'CIT-DEMO-10',
-    fullName: 'Darmawan Putra (Demo)',
+    fullName: 'Darmawan Putra',
     nikSynthetic: '9901010101010010',
     nikMasked: '9901••••••••0010',
     whatsappSynthetic: '+6289900000010',
