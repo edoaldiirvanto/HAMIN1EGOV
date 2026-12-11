@@ -1,5 +1,7 @@
 import crypto from 'crypto';
 import { checkLoginRateLimit, hashPassword } from './security';
+import { isOtpTestMode, isWhatsAppCloudConfigured } from './env';
+import { evaluatePasswordStrength } from '@/lib/password-strength';
 
 export interface OtpRecord {
   phoneNormalized: string;
@@ -54,7 +56,9 @@ export function issueWhatsAppOtp(
     };
   }
 
-  const otpCode = String(crypto.randomInt(100000, 999999));
+  const otpCode = isOtpTestMode()
+    ? '123456'
+    : String(crypto.randomInt(100000, 999999));
   OTP_STORE.set(phoneNormalized, {
     phoneNormalized,
     otpHash: hashOtp(otpCode),
@@ -63,13 +67,11 @@ export function issueWhatsAppOtp(
     used: false,
   });
 
-  const isConfigured = Boolean(
-    process.env.WHATSAPP_API_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID
-  );
+  const isConfigured = isWhatsAppCloudConfigured();
 
   return {
     ok: true,
-    devOtp: process.env.NODE_ENV === 'production' ? undefined : otpCode,
+    devOtp: isOtpTestMode() ? otpCode : undefined,
     providerStatus: isConfigured ? 'WHATSAPP_CLOUD_API' : 'NOT_CONFIGURED_DEV_MODE',
   };
 }
@@ -120,8 +122,12 @@ export function registerCitizenAccount(input: {
   if (REGISTERED_CITIZENS.some((c) => c.phoneNormalized === phoneNormalized)) {
     return { ok: false, error: 'Nomor WhatsApp sudah terdaftar.' };
   }
-  if (input.password.length < 8) {
-    return { ok: false, error: 'Kata sandi minimal 8 karakter.' };
+  const pwEval = evaluatePasswordStrength(input.password);
+  if (!pwEval.checks.minLength || pwEval.score < 3) {
+    return {
+      ok: false,
+      error: 'Kata sandi terlalu lemah. Minimal 8 karakter dan penuhi kombinasi huruf/angka.',
+    };
   }
 
   const account: RegisteredCitizenAccount = {
