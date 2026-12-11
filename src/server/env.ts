@@ -1,17 +1,14 @@
 export function isDemoMode(): boolean {
-  if (process.env.APP_ENV === 'production' && process.env.DEMO_MODE !== 'true') {
+  if (process.env.APP_ENV === 'production' || process.env.DEMO_MODE === 'false') {
     return false;
   }
-  return (
-    process.env.DEMO_MODE === 'true' ||
-    process.env.APP_ENV === 'demo' ||
-    process.env.NODE_ENV !== 'production'
-  );
+  return true;
 }
 
 export function isOtpTestMode(): boolean {
   if (!isDemoMode()) return false;
-  return process.env.OTP_TEST_MODE === 'true' || process.env.NODE_ENV !== 'production';
+  if (process.env.OTP_TEST_MODE === 'false') return false;
+  return true;
 }
 
 export function getWhatsAppTestRecipient(): string {

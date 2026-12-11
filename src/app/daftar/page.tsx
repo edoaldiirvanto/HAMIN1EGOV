@@ -272,9 +272,22 @@ export default function DaftarWargaPage() {
               Masukkan 6 digit kode OTP untuk nomor <strong>{normalizedPhone}</strong>.
             </p>
             {devOtpHint && (
-              <p className="rounded-xl bg-[#F3F4F6] p-2 text-xs text-[#374151]">
-                Mode Development (WA API belum aktif) · Kode OTP: <strong className="font-mono-code">{devOtpHint}</strong>
-              </p>
+              <div className="rounded-xl border border-[#1E40AF]/20 bg-[#1E40AF]/5 p-3 text-xs text-[#1E3A8A] space-y-2">
+                <p>
+                  <strong>Mode Demonstrasi:</strong> Gunakan kode OTP{' '}
+                  <strong className="font-mono-code text-sm">{devOtpHint}</strong> untuk menyelesaikan verifikasi.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOtpInput(devOtpHint);
+                    showToast(`Kode OTP ${devOtpHint} disalin ke kolom`, 'info');
+                  }}
+                  className="rounded-lg border border-[#1E40AF]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#1E40AF] hover:bg-[#1E40AF]/10"
+                >
+                  Isi / Salin Kode {devOtpHint}
+                </button>
+              </div>
             )}
             <input
               type="text"

@@ -8,6 +8,9 @@ import {
   ClipboardList,
   BarChart3,
   MessageCircle,
+  Users,
+  FileText,
+  UserCog,
   LogOut,
   Smartphone,
   ShieldCheck,
@@ -42,6 +45,9 @@ export function AdminShell({
   const navItems = [
     { href: '/admin', label: 'Daftar Pengajuan', Icon: LayoutDashboard },
     { href: '/admin/analytics', label: 'Analitik & SLA', Icon: BarChart3 },
+    { href: '/admin/masyarakat', label: 'Data Masyarakat', Icon: Users },
+    { href: '/admin/layanan', label: 'Jenis Layanan', Icon: FileText },
+    { href: '/admin/petugas', label: 'Manajemen Petugas', Icon: UserCog },
     { href: '/admin/whatsapp-test', label: 'Tes WhatsApp', Icon: MessageCircle },
     { href: '/admin/log', label: 'Log Aktivitas', Icon: ClipboardList },
   ];
