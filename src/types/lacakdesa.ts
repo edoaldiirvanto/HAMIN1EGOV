@@ -62,6 +62,7 @@ export interface ApplicationStep {
 }
 
 export interface Application {
+  ownerUserId?: string;
   nomorPengajuan: string;
   jenisLayanan: ServiceSlug;
   jenisSurat: string;

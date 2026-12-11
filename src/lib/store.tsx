@@ -216,6 +216,7 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
       const desaTujuanTerhubung = village ? village.terhubungDukcapil : true;
 
       const newApp: Application = {
+        ownerUserId: currentUser?.id,
         nomorPengajuan,
         jenisLayanan: input.jenisLayanan,
         jenisSurat: service.nama,
@@ -306,7 +307,7 @@ export function LacakDesaProvider({ children }: { children: React.ReactNode }) {
 
       return newApp;
     },
-    [applications.length]
+    [applications.length, currentUser?.id]
   );
 
   const updateApplicationStatus = useCallback(

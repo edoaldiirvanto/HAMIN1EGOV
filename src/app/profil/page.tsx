@@ -38,10 +38,11 @@ export default function ProfilPage() {
     );
   }
 
-  const myApps = applications.filter(
-    (a) =>
-      a.namaPemohon.toLowerCase() === currentUser.fullName.toLowerCase() ||
-      a.noWhatsApp === currentUser.phone
+  const myApps = applications.filter((a) =>
+    a.ownerUserId
+      ? a.ownerUserId === currentUser.id
+      : a.namaPemohon.toLowerCase() === currentUser.fullName.toLowerCase() ||
+        a.noWhatsApp === currentUser.phone
   );
 
   return (
