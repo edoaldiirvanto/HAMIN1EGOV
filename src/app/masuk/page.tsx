@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   UserCheck,
   ArrowLeft,
+  Building2,
 } from 'lucide-react';
 import { useLacakDesa } from '@/lib/store';
 import { validateWhatsApp } from '@/lib/validation';
@@ -26,7 +27,7 @@ export default function MasukWargaPage() {
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [demoLoading, setDemoLoading] = useState<'ADMIN_DESA' | 'CITIZEN' | null>(null);
+  const [demoLoading, setDemoLoading] = useState<'ADMIN_DESA' | 'CITIZEN' | 'DISTRICT_ADMIN' | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,7 +56,7 @@ export default function MasukWargaPage() {
     }, 400);
   };
 
-  const handleDemoLogin = async (accountType: 'ADMIN_DESA' | 'CITIZEN') => {
+  const handleDemoLogin = async (accountType: 'ADMIN_DESA' | 'CITIZEN' | 'DISTRICT_ADMIN') => {
     setError('');
     setDemoLoading(accountType);
     try {
@@ -74,6 +75,9 @@ export default function MasukWargaPage() {
         loginAdmin('andi.petugas', 'lacakdesa2025');
         showToast('Masuk sebagai Admin Desa (Demo)', 'success');
         router.push('/admin');
+      } else if (accountType === 'DISTRICT_ADMIN') {
+        showToast('Masuk sebagai Kecamatan (Demo)', 'success');
+        router.push('/kecamatan');
       } else {
         loginCitizen({
           id: json.user.id,
@@ -234,32 +238,50 @@ export default function MasukWargaPage() {
               <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] text-center">
                 Coba Akun Demo (Presentasi)
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="space-y-2.5">
                 <button
                   type="button"
                   disabled={demoLoading !== null}
                   onClick={() => handleDemoLogin('CITIZEN')}
-                  className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] hover:border-[#1E40AF] hover:text-[#1E40AF]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] hover:border-[#1E40AF] hover:text-[#1E40AF]"
                 >
                   {demoLoading === 'CITIZEN' ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <UserCheck className="h-4 w-4 text-[#1E40AF]" />
                   )}
-                  <span>Masyarakat (Demo)</span>
+                  <span>Login sebagai Masyarakat Demo</span>
                 </button>
                 <button
                   type="button"
                   disabled={demoLoading !== null}
                   onClick={() => handleDemoLogin('ADMIN_DESA')}
-                  className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] hover:border-[#1E40AF] hover:text-[#1E40AF]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] hover:border-[#1E40AF] hover:text-[#1E40AF]"
                 >
                   {demoLoading === 'ADMIN_DESA' ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <ShieldCheck className="h-4 w-4 text-[#1E40AF]" />
                   )}
-                  <span>Admin Desa (Demo)</span>
+                  <span>Login sebagai Admin Desa Demo</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={demoLoading !== null}
+                  onClick={() => handleDemoLogin('DISTRICT_ADMIN')}
+                  className="flex min-h-[44px] w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] hover:border-[#1E40AF] hover:text-[#1E40AF]"
+                >
+                  <span className="flex items-center gap-2">
+                    {demoLoading === 'DISTRICT_ADMIN' ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Building2 className="h-4 w-4 text-[#1E40AF]" />
+                    )}
+                    <span>Login sebagai Kecamatan Demo</span>
+                  </span>
+                  <span className="text-[11px] font-normal text-[#6B7280]">
+                    Akses petugas Kecamatan untuk memproses permohonan dan SKPWNI.
+                  </span>
                 </button>
               </div>
             </div>
