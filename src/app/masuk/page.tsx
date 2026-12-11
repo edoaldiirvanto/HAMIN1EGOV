@@ -29,31 +29,39 @@ export default function MasukWargaPage() {
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState<'ADMIN_DESA' | 'CITIZEN' | 'DISTRICT_ADMIN' | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const phoneCheck = validateWhatsApp(phone);
-    if (!phoneCheck.valid) {
-      setError(phoneCheck.error!);
-      return;
-    }
-    if (password.length < 8) {
-      setError('Kata sandi minimal 8 karakter.');
+    if (!phone.trim() || !password) {
+      setError('Nama lengkap/nomor WhatsApp dan kata sandi wajib diisi.');
       return;
     }
 
     setError('');
     setLoading(true);
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: phone.trim(), password }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? 'Nama/nomor WhatsApp atau kata sandi tidak sesuai.');
+        return;
+      }
       loginCitizen({
-        id: `cit-${Date.now()}`,
-        fullName: 'Warga Terdaftar',
-        phone: phone.trim(),
+        id: json.user.id,
+        fullName: json.user.fullName,
+        phone: json.user.username,
         role: 'CITIZEN',
       });
-      setLoading(false);
       showToast('Berhasil masuk ke akun E-SURAT DESA', 'success');
       router.push('/');
-    }, 400);
+    } catch {
+      setError('Gagal terhubung ke server autentikasi.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleDemoLogin = async (accountType: 'ADMIN_DESA' | 'CITIZEN' | 'DISTRICT_ADMIN') => {
@@ -164,12 +172,12 @@ export default function MasukWargaPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <label htmlFor="login-phone" className="block text-sm font-semibold text-[#111827]">
-                  Nomor WhatsApp
+                  Nama Lengkap atau Nomor WhatsApp
                 </label>
                 <input
                   id="login-phone"
-                  type="tel"
-                  placeholder="Contoh: 081234567890"
+                  type="text"
+                  placeholder="Contoh: Budi Santoso atau 081234567890"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="min-h-[48px] w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 text-base focus:border-[#1E40AF] focus:outline-none focus:ring-2 focus:ring-[#1E40AF]"

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { DEMO_CITIZENS_10 } from '@/data/demo-citizens';
 import {
+  authenticateRegisteredCitizen,
   issueWhatsAppOtp,
   normalizeIndonesianPhone,
   registerCitizenAccount,
@@ -47,5 +48,12 @@ describe('Phase 7 Demo Data & WhatsApp Registration', () => {
 
     // Single-use enforced
     expect(verifyWhatsAppOtp(phone, otpRes.devOtp!).valid).toBe(false);
+
+    // Login using fullName OR WhatsApp number with same password
+    const byName = authenticateRegisteredCitizen('Warga Uji Tujuh', 'PasswordAman123');
+    expect(byName.ok).toBe(true);
+    const byPhone = authenticateRegisteredCitizen('089911223344', 'PasswordAman123');
+    expect(byPhone.ok).toBe(true);
+    expect(byName.account?.id).toBe(byPhone.account?.id);
   });
 });

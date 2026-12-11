@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { checkLoginRateLimit, hashPassword } from './security';
+import { checkLoginRateLimit, hashPassword, verifyPassword } from './security';
 import { isOtpTestMode, isWhatsAppCloudConfigured } from './env';
 import { evaluatePasswordStrength } from '@/lib/password-strength';
 
@@ -201,5 +201,46 @@ export function registerCitizenAccount(input: {
     createdAt: new Date().toISOString(),
   };
   REGISTERED_CITIZENS.unshift(account);
+  return { ok: true, account };
+}
+
+export function authenticateRegisteredCitizen(
+  identifier: string,
+  password: string
+): { ok: boolean; error?: string; account?: RegisteredCitizenAccount } {
+  const cleaned = identifier.trim();
+  if (!cleaned || !password) {
+    return { ok: false, error: 'Nama/nomor WhatsApp dan kata sandi wajib diisi.' };
+  }
+
+  const normalizedPhone = normalizeIndonesianPhone(cleaned);
+  let matches: RegisteredCitizenAccount[] = [];
+
+  if (normalizedPhone) {
+    matches = REGISTERED_CITIZENS.filter((c) => c.phoneNormalized === normalizedPhone);
+  } else {
+    const lowerName = cleaned.toLowerCase();
+    matches = REGISTERED_CITIZENS.filter(
+      (c) => c.fullName.trim().toLowerCase() === lowerName
+    );
+    if (matches.length > 1) {
+      return {
+        ok: false,
+        error:
+          'Terdapat lebih dari satu akun dengan nama tersebut. Silakan masuk menggunakan nomor WhatsApp Anda.',
+      };
+    }
+  }
+
+  const account = matches[0];
+  if (!account || !verifyPassword(password, account.passwordHash)) {
+    return { ok: false, error: 'Nama/nomor WhatsApp atau kata sandi tidak sesuai.' };
+  }
+  if (!account.whatsappVerified) {
+    return {
+      ok: false,
+      error: 'Nomor WhatsApp akun ini belum diverifikasi melalui OTP.',
+    };
+  }
   return { ok: true, account };
 }
