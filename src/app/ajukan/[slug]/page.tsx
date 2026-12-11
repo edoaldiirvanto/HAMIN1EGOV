@@ -44,16 +44,23 @@ export default function WizardPengajuanPage() {
   const [submittedApp, setSubmittedApp] = useState<Application | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Step 1: Data Diri
+  // Step 1: Data Diri (kosong secara default; opsional tombol "Isi dari Profil")
   const [dataDiri, setDataDiri] = useState({
-    nik: profile.nik,
-    nama: profile.nama,
-    tempatLahir: profile.tempatLahir,
-    tanggalLahir: profile.tanggalLahir,
-    alamat: profile.alamat,
-    noWhatsApp: profile.noWhatsApp,
+    nik: '',
+    nama: '',
+    tempatLahir: '',
+    tanggalLahir: '',
+    alamat: '',
+    noWhatsApp: '',
   });
-  const [editableFields, setEditableFields] = useState<Record<string, boolean>>({});
+  const [editableFields, setEditableFields] = useState<Record<string, boolean>>({
+    nik: true,
+    nama: true,
+    tempatLahir: true,
+    tanggalLahir: true,
+    alamat: true,
+    noWhatsApp: true,
+  });
   const [step1Errors, setStep1Errors] = useState<Record<string, string>>({});
 
   // Step 2: Detail Permohonan
@@ -61,7 +68,7 @@ export default function WizardPengajuanPage() {
   const [showVillageDropdown, setShowVillageDropdown] = useState(false);
   const [desaTujuanId, setDesaTujuanId] = useState('');
   const [alasanPindah, setAlasanPindah] = useState('Keluarga');
-  const [tanggalRencanaPindah, setTanggalRencanaPindah] = useState('2025-02-20');
+  const [tanggalRencanaPindah, setTanggalRencanaPindah] = useState('');
   const [keteranganTambahan, setKeteranganTambahan] = useState('');
   const [detailTambahan, setDetailTambahan] = useState<Record<string, string>>({
     keperluan: '',
@@ -273,8 +280,24 @@ export default function WizardPengajuanPage() {
       {/* STEP 1: DATA DIRI */}
       {step === 1 && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#1E40AF]/20 bg-[#1E40AF]/5 p-3.5 text-sm text-[#1E3A8A]">
-            Data diri Anda terisi otomatis dari sistem kependudukan desa. Tekan ikon pensil jika ada data yang perlu diperbaiki.
+          <div className="rounded-xl border border-[#1E40AF]/20 bg-[#1E40AF]/5 p-3.5 text-sm text-[#1E3A8A] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>Silakan isi data diri pemohon dengan lengkap dan benar.</span>
+            <button
+              type="button"
+              onClick={() =>
+                setDataDiri({
+                  nik: profile.nik,
+                  nama: profile.nama,
+                  tempatLahir: profile.tempatLahir,
+                  tanggalLahir: profile.tanggalLahir,
+                  alamat: profile.alamat,
+                  noWhatsApp: profile.noWhatsApp,
+                })
+              }
+              className="shrink-0 rounded-lg border border-[#1E40AF]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#1E40AF] hover:bg-[#1E40AF]/10"
+            >
+              Isi dari Profil
+            </button>
           </div>
 
           {(
